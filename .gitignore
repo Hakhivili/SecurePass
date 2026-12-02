@@ -1,8 +1,10 @@
 node_modules/
 dist/
 dist-electron/
-release*/
 coverage/
+# 只忽略仓库根目录下的打包输出；`docs/release-notes/` 要能进版本库
+/release/
+/release-next/
 *.local
 .env
 .env.*
@@ -11,7 +13,6 @@ coverage/
 Thumbs.db
 *.log
 npm-debug.log*
-release-next/
 # 签名材料绝不能进仓库（见 docs/SIGNING.zh-CN.md）
 *.pfx
 *.p12

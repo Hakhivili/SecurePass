@@ -218,66 +218,102 @@ codesign --verify --deep --strict --verbose=2 "SecurePass.app"
 | `signtool` 报 0x8007000B / 找不到令牌                              | 安装证书厂商的驱动/客户端，确认令牌已插入且证书在「个人」存储区                              |
 | macOS 打包报 `notarize` 失败                                       | 检查 `APPLE_*` 三个变量、`.p12` 是否含 Developer ID Application、以及 Apple 账号是否已签协议 |
 
-## 8. 附录：SignPath Foundation 申请怎么填
+## 8. 附录：SignPath Foundation 申请表怎么填
 
-> 只在「免费开源签名」这条路上需要这一节。申请地址：<https://signpath.org/apply>（若入口有变化，
-> 从 <https://signpath.io/foundation> 的 Apply 按钮进入即可）。表格是英文的，下面给出可直接粘贴的内容。
+申请入口：<https://signpath.io/foundation> → Apply（表单由 reCAPTCHA 保护）。下面按表单从上到下的
+**真实字段**给出答案，可以直接复制粘贴。需要注意的只有两处：`Download URL` 那一页必须写明
+「本项目使用 SignPath Foundation 做代码签名」，`Reputation` 需要如实描述项目所处阶段。
 
-### 8.1 申请前先准备好三个链接
+### 8.1 先确认三个链接
 
-| 用途            | 取值                                                                    |
-| --------------- | ----------------------------------------------------------------------- |
-| 项目主页        | `https://github.com/Hakhivili/SecurePass`                               |
-| 已发布版本      | `https://github.com/Hakhivili/SecurePass/releases/tag/v0.1.0`           |
-| 证明构建来自 CI | `https://github.com/Hakhivili/SecurePass/actions/workflows/release.yml` |
+| 链接           | 取值                                                                    |
+| -------------- | ----------------------------------------------------------------------- |
+| Repository URL | `https://github.com/Hakhivili/SecurePass`                               |
+| Homepage URL   | `https://github.com/Hakhivili/SecurePass`（没有独立站点时填仓库页即可） |
+| Download URL   | `https://github.com/Hakhivili/SecurePass/releases`                      |
+| Privacy Policy | `https://github.com/Hakhivili/SecurePass/blob/main/PRIVACY.md`          |
 
-审核方最关心的是「产物由公开 CI 生成、许可证是 OSI 认可、没有商业版本」，这三项我们都已经具备。
+`Download URL` 的隐藏要求是「该页面必须提到本项目使用 SignPath Foundation 签名」。仓库首页与
+`docs/release-notes/v0.1.0.md` 里已经写好这句声明（README「Download」段与发布说明「代码签名」段），
+因此**重新运行一次 Release 工作流**（Actions → Release → Run workflow → 版本填 `v0.1.0`）之后，
+发布页正文就会包含该声明，满足要求。
 
-### 8.2 逐项填写建议
+### 8.2 逐字段答案
 
-| 表格字段（含义）         | 建议填写                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Project name             | `SecurePass`                                                                                           |
-| Repository / Project URL | `https://github.com/Hakhivili/SecurePass`                                                              |
-| License                  | `MIT`（OSI-approved）                                                                                  |
-| Project description      | 用 8.3 的英文段落                                                                                      |
-| Primary language / stack | `TypeScript`（Electron 33 + React 18 + Vite）                                                          |
-| Build system / CI        | `GitHub Actions`（workflow `release.yml`，`npm ci` → `npm run package` → 上传产物）                    |
-| Artifacts to be signed   | `SecurePass.exe`（应用主程序）与 `SecurePass-<version>-win-x64.exe`（NSIS 安装包）                     |
-| Signing policy requested | `release-signing`（仅对打过 tag 的正式版本签名）                                                       |
-| Maintainers / committers | 1 名（列出 GitHub 用户名 `Hakhivili`）                                                                 |
-| Commercial offering?     | `No`——无付费版、无商业支持、无托管服务                                                                 |
-| Funding / donations      | 可填 `None`；若日后有个人捐赠渠道，说明「与项目无关，不影响功能」                                      |
-| CLA / contributing       | `No CLA; contributions use the DCO sign-off`                                                           |
-| Contact name / e-mail    | 你的真实姓名与邮箱（用于审核沟通，不会公开）                                                           |
-| Additional notes         | `The Windows build is unsigned today and ships SHA256SUMS.txt; signing is the last step before 0.2.0.` |
+| 表单字段                             | 填什么                                                                                 |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| Project Name\*                       | `SecurePass`（若担心与同名产品混淆，可写 `SecurePass (Hakhivili)`）                    |
+| Repository URL\*                     | `https://github.com/Hakhivili/SecurePass`                                              |
+| Homepage URL\*                       | `https://github.com/Hakhivili/SecurePass`                                              |
+| Download URL                         | `https://github.com/Hakhivili/SecurePass/releases`                                     |
+| Privacy Policy URL                   | `https://github.com/Hakhivili/SecurePass/blob/main/PRIVACY.md`                         |
+| Wikipedia URL (optional)             | 留空                                                                                   |
+| Tagline\*                            | 用 8.3 的单句                                                                          |
+| Category\*                           | 选语义最接近 `Security` 的项；没有就选 `Utilities` 或 `Other`                          |
+| Description\*                        | 用 8.4 的段落                                                                          |
+| Reputation\*                         | 用 8.5 的段落（如实说明是早期项目 + 列出可核验证据）                                   |
+| Maintainer Type                      | `Individual`（若下拉是 Owner/Single maintainer 语义，选最接近「个人」的一项）          |
+| Build System\*                       | `GitHub Actions`                                                                       |
+| First Name\* / Last Name\* / Email\* | 你的真实姓名与常用邮箱（仅用于审核与账号通知）                                         |
+| Company Name                         | 留空                                                                                   |
+| Primary Discovery Channel\*          | 按实际来源选（搜索或 AI 助手）；下一格「Please specify the exact source」写 8.6 的说明 |
+| Protected by reCAPTCHA               | 正常勾选                                                                               |
 
-### 8.3 可直接粘贴的项目描述（英文）
+### 8.3 Tagline（一句话，会展示在 SignPath Foundation 站点）
 
 ```text
-SecurePass is an offline, open-source password manager for Windows, macOS and Linux, built with
-Electron, React, TypeScript and Vite. It stores everything in a single encrypted vault file
-(Argon2id key derivation + AES-256-GCM with AAD binding), keeps no account, collects no telemetry
-and performs exactly one network request: a manual "check for updates" call to the public GitHub
-release API, triggered only when the user clicks it.
-
-Releases are produced exclusively by the public GitHub Actions workflow in this repository
-(npm ci -> npm run package -> artifacts -> GitHub Release with SHA256SUMS.txt). Windows artifacts
-are currently unsigned, which is why we are applying for the SignPath Foundation programme. The
-project is MIT licensed, has no commercial edition, no paid support and no hosted service, and
-accepts contributions under the DCO.
+An offline, open-source password manager that keeps everything in one encrypted local vault, with no account and no telemetry.
 ```
 
-### 8.4 提交之后
+### 8.4 Description（简短段落，避免只写版本特性或依赖清单）
 
-1. 审核通常需要数个工作日，期间可能追问构建流程或产物清单，照实回答即可；
-2. 批准后在 SignPath 后台创建 project 与 signing policy（名称建议就用 `release-signing`），
-   并给 `SecurePass.exe` 与安装包建立 artifact configuration；
-3. 拿到下面三项后写进 `docs/SIGNING.zh-CN.md` 的实现记录，并把 API Token 存进
-   GitHub 仓库的 Secrets（名称 `SIGNPATH_API_TOKEN`）：
+```text
+SecurePass is an offline, open-source password manager for desktop platforms. It keeps every entry in a
+single encrypted vault file on the user's own machine, protected with Argon2id key derivation and
+AES-256-GCM authenticated encryption. It provides a password generator, entry management with search
+and categories, on-demand unlocking, automatic locking when the machine is idle or the screen is
+locked, clipboard auto-clearing, and encrypted backup and restore. There is no account system, no cloud
+component and no telemetry; the only network request is a manual update check that the user triggers
+explicitly. Windows installers are produced by the project's public GitHub Actions workflow and
+published together with SHA256 checksums, and the project is applying to the SignPath Foundation so
+those installers can be code-signed.
+```
 
+### 8.5 Reputation（如实描述，附可核验证据）
+
+```text
+SecurePass is a young project: it was open-sourced and published its first release (v0.1.0) in November
+2026 and currently has a single maintainer, so it has no press coverage or large user base yet. What can
+be verified today:
+
+1. Public CI on every push (format, type-check, lint, 203 tests at ~86% coverage) plus a package-smoke
+   job that builds a Windows installer and checks its file version metadata:
+   https://github.com/Hakhivili/SecurePass/actions/workflows/release.yml
+2. Every release ships SHA256SUMS.txt, and the published v0.1.0 installer was downloaded, checksum
+   verified, installed, launched and smoke-tested end to end on Windows 11.
+3. Security-relevant design, crypto parameters and known limitations are documented publicly in
+   SECURITY.md, PRIVACY.md and docs/ARCHITECTURE.md.
+4. Dependabot and npm audit keep the dependency tree patched; the runtime dependency set is deliberately
+   small (7 packages).
+5. Repository activity: https://github.com/Hakhivili/SecurePass/pulse
+```
+
+若审核质疑「太新」，照实回答即可：强调产物由公开 CI 生成、附校验和、有可复现的测试与文档，
+签名正是为了让早期用户能验证发布者身份。
+
+### 8.6 Discovery source（上一格「Please specify the exact source」）
+
+```text
+Identified while researching free code signing options for an open-source Electron application.
+```
+
+### 8.7 提交之后
+
+1. 审核通常需要数个工作日，可能会追问构建流程或产物清单；
+2. 批准后在 SignPath 后台创建 project 与 signing policy（名称建议 `release-signing`），并为
+   `SecurePass.exe` 与 NSIS 安装包建立 artifact configuration；
+3. 拿到三项后写进本文件第 5 节的实现记录，并把 API Token 存进仓库 Secrets（名称 `SIGNPATH_API_TOKEN`）：
    - `organization-id`
    - `project-slug`
    - `signing-policy-slug`
-
-4. 不要在任何 issue、聊天或提交信息里贴出 token；token 只在 Actions 里以 secret 形式使用。
+4. 不要在 issue、聊天或提交信息里贴出 token；它只在 Actions 里以 secret 形式使用。

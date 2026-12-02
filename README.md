@@ -18,8 +18,10 @@ Prebuilt installers are attached to every [release](https://github.com/Hakhivili
 | Linux    | `SecurePass-<version>-<arch>.AppImage` / `.deb` | Planned, not validated yet |
 
 `v0.1.0` ships Windows x64 only; macOS and Linux builds return once they have been validated on real
-machines. Builds are unsigned, so Windows SmartScreen / macOS Gatekeeper will ask for confirmation on
-first launch. Each release ships a `SHA256SUMS.txt`; please verify your download against it.
+machines. Windows code signing is provided by the [SignPath Foundation](https://signpath.org/); `v0.1.0`
+is still unsigned, so SmartScreen asks for confirmation on first launch and signed builds start once
+the application has been approved. Each release ships a `SHA256SUMS.txt`; please verify your download
+against it.
 
 ## Features
 
@@ -111,6 +113,7 @@ tools/         Icon and third-party notice generators
 | [docs/TEST-REPORT.zh-CN.md](docs/TEST-REPORT.zh-CN.md)           | 验收项、测试与覆盖率情况                                              |
 | [docs/ROADMAP.zh-CN.md](docs/ROADMAP.zh-CN.md)                   | 三个里程碑（M1 自用可开源 → M2 日常全覆盖 → M3 商业级）与明确不做的事 |
 | [docs/PRIVACY.zh-CN.md](docs/PRIVACY.zh-CN.md)                   | 隐私说明：唯一联网行为与日志脱敏                                      |
+| [PRIVACY.md](PRIVACY.md)                                         | Privacy policy (English): the only network request and log redaction  |
 | [docs/MAINTENANCE.zh-CN.md](docs/MAINTENANCE.zh-CN.md)           | 永久开源承诺、维护状态与安全支持窗口                                  |
 | [SECURITY.md](SECURITY.md)                                       | Threat model, crypto parameters, how to report a vulnerability        |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)                 | Licenses of bundled dependencies                                      |

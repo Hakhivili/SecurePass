@@ -17,8 +17,9 @@ TypeScript + Vite。
 | macOS   | `SecurePass-<version>-<arch>.dmg` / `.zip`      | 计划中，尚未在真机验证 |
 | Linux   | `SecurePass-<version>-<arch>.AppImage` / `.deb` | 计划中，尚未在真机验证 |
 
-`v0.1.0` 只发布 Windows x64；macOS 与 Linux 会在真机验证后恢复。构建产物未做代码签名，首次运行时
-Windows SmartScreen / macOS Gatekeeper 会要求确认；每个 Release 附带 `SHA256SUMS.txt`，请对照校验下载文件。
+`v0.1.0` 只发布 Windows x64；macOS 与 Linux 会在真机验证后恢复。Windows 版本的代码签名由
+[SignPath Foundation](https://signpath.org/) 提供；`v0.1.0` 仍未签名，首次运行 SmartScreen 会要求确认，
+签名版本在申请通过后开始提供。每个 Release 附带 `SHA256SUMS.txt`，请对照校验下载文件。
 
 ## 已实现能力
 
@@ -103,6 +104,7 @@ tools/         应用图标与第三方许可清单的生成脚本
 | [docs/TEST-REPORT.zh-CN.md](docs/TEST-REPORT.zh-CN.md)           | 验收项、测试与覆盖率情况                                              |
 | [docs/ROADMAP.zh-CN.md](docs/ROADMAP.zh-CN.md)                   | 三个里程碑（M1 自用可开源 → M2 日常全覆盖 → M3 商业级）与明确不做的事 |
 | [docs/PRIVACY.zh-CN.md](docs/PRIVACY.zh-CN.md)                   | 隐私说明：唯一联网行为与日志脱敏                                      |
+| [PRIVACY.md](PRIVACY.md)                                         | 隐私说明英文版（供国际用户与审核方阅读）                              |
 | [docs/MAINTENANCE.zh-CN.md](docs/MAINTENANCE.zh-CN.md)           | 永久开源承诺、维护状态与安全支持窗口                                  |
 | [SECURITY.md](SECURITY.md)                                       | 威胁模型、加密参数、漏洞上报方式                                      |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)                 | 随包发布的第三方组件许可                                              |
