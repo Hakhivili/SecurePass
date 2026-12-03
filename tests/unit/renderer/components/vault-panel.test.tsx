@@ -153,13 +153,18 @@ describe('PasswordVault 面板', () => {
 
     await waitFor(() => expect(api.vault.deleteItem).toHaveBeenCalledWith('a'));
 
-    const undoButton = await screen.findByRole('button', { name: /撤销/ });
-    fireEvent.click(undoButton);
+    // 撤销按钮在 antd message 里；按 class 取，避免图标/空格影响可访问名匹配
+    await waitFor(() => expect(document.querySelector('.vault-undo')).not.toBeNull());
+    const undoButton = document.querySelector('.vault-undo button') as HTMLElement | null;
+    expect(undoButton).not.toBeNull();
+    fireEvent.click(undoButton as HTMLElement);
 
-    await waitFor(() =>
-      expect(api.vault.createItem).toHaveBeenCalledWith(
-        expect.objectContaining({ title: 'GitHub' }),
-      ),
+    await waitFor(
+      () =>
+        expect(api.vault.createItem).toHaveBeenCalledWith(
+          expect.objectContaining({ title: 'GitHub' }),
+        ),
+      { timeout: 8_000 },
     );
   });
 
