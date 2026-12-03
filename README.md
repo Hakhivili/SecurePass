@@ -1,15 +1,22 @@
 # SecurePass
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-219%20passing-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
+[![Tests](https://img.shields.io/badge/tests-223%20passing-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
 [![Coverage](https://img.shields.io/badge/coverage-86%25-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
 
-SecurePass is an offline, cross-platform desktop password generator and encrypted local vault.
-It is built with Electron, React, TypeScript and Vite.
+**English** ｜ [简体中文](#简体中文)
 
-## Download
+---
 
-Prebuilt installers are attached to every [release](https://github.com/Hakhivili/SecurePass/releases) (`v0.1.0` and later):
+## English
+
+SecurePass is an offline, cross-platform desktop password generator and encrypted local vault, built
+with Electron, React, TypeScript and Vite.
+
+### Download
+
+Prebuilt installers are attached to every [release](https://github.com/Hakhivili/SecurePass/releases)
+(`v0.1.0` and later):
 
 | Platform | Artifact                                        | Status                     |
 | -------- | ----------------------------------------------- | -------------------------- |
@@ -17,19 +24,19 @@ Prebuilt installers are attached to every [release](https://github.com/Hakhivili
 | macOS    | `SecurePass-<version>-<arch>.dmg` / `.zip`      | Planned, not validated yet |
 | Linux    | `SecurePass-<version>-<arch>.AppImage` / `.deb` | Planned, not validated yet |
 
-`v0.1.0` ships Windows x64 only; macOS and Linux builds return once they have been validated on real
-machines. Windows code signing is provided by the [SignPath Foundation](https://signpath.org/); `v0.1.0`
-is still unsigned, so SmartScreen asks for confirmation on first launch and signed builds start once
-the application has been approved. Each release ships a `SHA256SUMS.txt`; please verify your download
-against it.
+Only Windows x64 is published for now; macOS and Linux builds return once they have been validated on
+real machines. Windows code signing is provided by the [SignPath Foundation](https://signpath.org/);
+the first releases are still unsigned, so SmartScreen asks for confirmation and signed builds start
+once the application has been approved. Each release ships a `SHA256SUMS.txt` — please verify your
+download against it.
 
-## Features
+### Features
 
-- **Unlock on demand**: the generator works right after launch; the master password is only
-  required for vault actions (view / save / edit)
+- **Unlock on demand**: the generator works right after launch; the master password is only required
+  for vault actions (view / save / edit)
 - Single workbench page: generator and vault side by side (layout is configurable)
-- Cryptographically secure random password generation (8-20 characters) with configurable
-  character classes, ambiguous-character exclusion, strength meter and entropy estimate
+- Cryptographically secure random password generation (8-20 characters) with configurable character
+  classes, ambiguous-character exclusion, strength meter and entropy estimate
 - Local encrypted vault with CRUD, search, category filter, tags, favorites and undoable delete
 - Duplicate-entry warning before saving the same site/account twice
 - Argon2id key derivation and AES-256-GCM authenticated encryption
@@ -40,12 +47,12 @@ against it.
 - Keyboard shortcuts (`Ctrl/Cmd + N` new record, `+ F` search, `+ L` lock) and screen-reader labels
 - No network calls, no telemetry and no plaintext export by default
 
-## Requirements
+### Requirements
 
 - Node.js >= 18.18
 - npm >= 9
 
-## Running
+### Running
 
 **Desktop mode (recommended for daily use)** — builds and starts the desktop app from local files,
 with **no local server involved**:
@@ -74,7 +81,7 @@ Quality checks:
 npm run typecheck
 npm run lint
 npm run format:check
-npm test              # 35 files / 182 tests
+npm test              # 39 files / 223 tests
 npm run test:coverage # thresholds: 78 / 85 / 78 / 78
 npm run build
 ```
@@ -90,7 +97,7 @@ Builds are not code-signed; Windows SmartScreen and macOS Gatekeeper will ask fo
 first time the app runs. Compare the download against the `SHA256SUMS.txt` published with each
 release.
 
-## Project Layout
+### Project Layout
 
 ```
 src/
@@ -98,10 +105,10 @@ src/
   preload/     Context-isolated bridge exposed as window.securepass
   renderer/    React UI, Zustand stores and renderer helpers
   shared/      Types, constants and error codes shared by all processes
-tools/         Icon and third-party notice generators
+tools/         Icon, third-party notice and end-to-end smoke scripts
 ```
 
-## Documentation
+### Documentation
 
 | Document                                                         | Content                                                               |
 | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -112,13 +119,12 @@ tools/         Icon and third-party notice generators
 | [docs/RELEASING.zh-CN.md](docs/RELEASING.zh-CN.md)               | 版本号、变更日志与发布流程                                            |
 | [docs/TEST-REPORT.zh-CN.md](docs/TEST-REPORT.zh-CN.md)           | 验收项、测试与覆盖率情况                                              |
 | [docs/ROADMAP.zh-CN.md](docs/ROADMAP.zh-CN.md)                   | 三个里程碑（M1 自用可开源 → M2 日常全覆盖 → M3 商业级）与明确不做的事 |
-| [docs/PRIVACY.zh-CN.md](docs/PRIVACY.zh-CN.md)                   | 隐私说明：唯一联网行为与日志脱敏                                      |
-| [PRIVACY.md](PRIVACY.md)                                         | Privacy policy (English): the only network request and log redaction  |
-| [docs/MAINTENANCE.zh-CN.md](docs/MAINTENANCE.zh-CN.md)           | 永久开源承诺、维护状态与安全支持窗口                                  |
+| [PRIVACY.md](PRIVACY.md)                                         | Privacy policy: the only network request and log redaction            |
 | [SECURITY.md](SECURITY.md)                                       | Threat model, crypto parameters, how to report a vulnerability        |
+| [docs/MAINTENANCE.zh-CN.md](docs/MAINTENANCE.zh-CN.md)           | 永久开源承诺、维护状态与安全支持窗口                                  |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)                 | Licenses of bundled dependencies                                      |
 
-## Vault Location
+### Vault Location
 
 The vault is stored outside the repository in the Electron user data directory:
 
@@ -126,12 +132,97 @@ The vault is stored outside the repository in the Electron user data directory:
 - macOS: `~/Library/Application Support/SecurePass/vault.securepass`
 - Linux: `~/.config/SecurePass/vault.securepass`
 
-## License
+---
 
-MIT
+## 简体中文
 
-## Disclaimer
+[English](#english) ｜ **简体中文**
 
-This software is provided "as is", without warranty of any kind. Keep your master password safe:
-there is no recovery mechanism, and encrypted backups cannot be decrypted without the master password
-that was active when they were created.
+### 它是干什么的
+
+SecurePass 是个离线密码管理器。记录全部存在你自己电脑上的一个加密文件里：没有服务器，没有账号，
+不上传，也不统计你用了几次。生成器打开就能用，密码库要输主密码才开。
+
+先把现在**做不到**的事说明白：不能同步、没有浏览器插件、导不进别的管理器的数据、没有两步验证码、
+没有恢复码。主密码忘了就是真忘了——我手上没有你任何数据，也就没法替你找回。
+
+### 下载和安装
+
+安装包放在 [Releases](https://github.com/Hakhivili/SecurePass/releases) 里。目前只有 Windows x64；
+macOS 和 Linux 的构建还没在真机上跑通，验完再放出来。
+
+装的时候 Windows 会拦一下，提示「未知发布者」。原因是安装包还没签名——签名申请已经交给
+[SignPath Foundation](https://signpath.org/)，批下来之后的新版本就没这个提示。现在想装，
+点「更多信息 → 仍要运行」就行。
+
+下载完顺手对一下哈希，发布页里有 `SHA256SUMS.txt`：
+
+```powershell
+Get-FileHash .\SecurePass-0.1.1-win-x64.exe -Algorithm SHA256
+```
+
+### 装机后能做的事
+
+- **生成密码**：8–20 位，字符类型随便勾，也能排除 `0O1lI` 这种一眼看错的；强度、熵值和改进建议
+  直接显示在下面
+- **存记录**：名称、账号、密码、网址、分类、标签、备注、收藏都有；能搜、能按分类筛、删错了 8 秒内
+  能撤销
+- **重复提醒**：同一个站点同一个账号再存一遍，会先问你一句
+- **锁**：不用的时候自动锁（看系统空闲和窗口焦点），锁屏或休眠立即锁；锁库时顺手把应用自己放进
+  剪贴板的内容清掉，你后来复制的东西不动
+- **备份**：导出的是加密快照，恢复前再确认一次，并且保留一份恢复前的副本
+- **界面**：浅色、深色、跟随系统，六种强调色，中英双语，窗口大小位置会记住
+- **键盘**：`Ctrl/Cmd + N` 新建，`+ F` 搜索，`+ L` 锁库
+- **联网**：只有你点「检查更新」时才发一次请求，其他时间完全离线
+
+### 自己编译
+
+需要 Node.js 18.18 以上。
+
+```bash
+npm install
+npm run start    # 构建后直接开桌面版，不起本地服务器
+```
+
+改代码想热更新就用 `npm run dev`。它把开发服务器绑在 `127.0.0.1:5173`，因为 Windows 上 `localhost`
+有时会解析成 `::1`，那样会看到一句「无法连接到 localhost」。
+
+跑一遍检查：
+
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run test:coverage
+```
+
+打包：
+
+```bash
+npm run package      # 当前平台的安装包
+npm run package:dir  # 只出解包目录，冒烟最快
+```
+
+### 代码结构
+
+```
+src/main       Electron 主进程：安全策略、存储、加密、备份、IPC
+src/preload    预加载桥，暴露成 window.securepass
+src/renderer   React 界面、状态管理与工具函数
+src/shared     三个进程共用的类型、常量、错误码
+tools/         图标生成、第三方许可汇总、真实产物冒烟脚本
+```
+
+### 数据放在哪
+
+- Windows：`%APPDATA%\SecurePass\vault.securepass`
+- macOS：`~/Library/Application Support/SecurePass/vault.securepass`
+- Linux：`~/.config/SecurePass/vault.securepass`
+
+卸载不会删这个目录。想彻底清干净，先备份再手动删。
+
+### 许可与免责
+
+MIT。软件按现状提供，不附带任何担保。主密码请自己保管好：没有找回机制，加密备份也只能用在创建它
+时的那把主密码解开。

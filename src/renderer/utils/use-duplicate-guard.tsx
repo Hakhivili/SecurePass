@@ -20,13 +20,13 @@ export function useDuplicateGuard(): (
 ) => Promise<boolean> {
   const { modal } = App.useApp();
   const { t } = useI18n();
-  const loaded = useVaultStore((state) => state.loaded);
   const load = useVaultStore((state) => state.load);
 
   return useCallback(
     async (input, excludeId) => {
-      // 直接从密码生成器保存时列表可能还没加载过，先拉一次，避免漏报重复
-      if (!loaded) await load();
+      // 直接从密码生成器保存时列表可能还没加载过，先拉一次，避免漏报重复。
+      // 用 getState 读当前值而不是闭包里的快照，否则首次渲染拿到 false 后会重复拉取
+      if (!useVaultStore.getState().loaded) await load();
       const items = useVaultStore.getState().items;
       const duplicates = findDuplicateItems(items, input, excludeId);
       if (duplicates.length === 0) return true;
@@ -51,6 +51,6 @@ export function useDuplicateGuard(): (
         });
       });
     },
-    [loaded, load, modal, t],
+    [load, modal, t],
   );
 }

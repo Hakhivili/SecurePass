@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
 ### Added
 
 - Single-page workbench: the generator is usable without unlocking, the vault unlocks on demand.
@@ -50,6 +52,10 @@ All notable changes to this project are documented in this file.
   coverage, M3 commercial-grade, and what this project will never do).
 - Dependabot configuration for npm and GitHub Actions, with Electron major updates excluded so the
   yearly upgrade stays deliberate.
+- `PRIVACY.md` (English) at the repository root for the SignPath application, and `docs/release-notes/`
+  is tracked again, so published releases can carry the intended notes instead of auto-generated text.
+- `README.md` is now bilingual in a single file; `README_CN.md` was folded into it and the Chinese
+  half was rewritten in plain language.
 
 ### Fixed
 
@@ -69,6 +75,14 @@ All notable changes to this project are documented in this file.
   password.
 - Error messages and stack traces written to the log file now go through the same redaction as
   structured fields, so secrets carried inside an exception cannot reach the disk.
+- The auto-lock countdown sat at "1 minute" for the whole last minute; below 60 seconds it now counts
+  down in seconds.
+- Window state is written atomically (`*.tmp` plus rename), so an interrupted write keeps the previous
+  file instead of truncating it.
+- UI preference updates are serialized, so changing the theme and the language at the same time no
+  longer loses one of them.
+- The duplicate-entry check reads the freshly loaded list instead of a stale closure value, so the
+  first save after unlocking is compared against the current records.
 
 ### Changed
 

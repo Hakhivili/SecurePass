@@ -23,7 +23,7 @@
 | 项                     | 位置                                                                                                                                             |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | MIT 许可证             | `LICENSE`                                                                                                                                        |
-| 中英文说明             | `README.md`、`README_CN.md`                                                                                                                      |
+| 中英文说明             | `README.md`（同一文件内中英双语，顶部可跳转）                                                                                                    |
 | 架构 / 安全 / API 文档 | `docs/ARCHITECTURE.md`、`SECURITY.md`（根目录）、`docs/API.md`                                                                                   |
 | 需求基线 / 开发指南    | `docs/REQUIREMENTS-BASELINE.zh-CN.md`、`docs/DEPLOYMENT-NOTES.zh-CN.md`（已改写为通用的开发与构建指南，无本机路径）                              |
 | 贡献指南与行为准则     | `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`                                                                                                          |

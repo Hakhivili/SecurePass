@@ -14,8 +14,8 @@
 
 | 检查项                 | 命令                    | 结果                                                               |
 | ---------------------- | ----------------------- | ------------------------------------------------------------------ |
-| 单元 / 集成 / 组件测试 | `npm test`              | ✅ **39 个文件、219 个用例全部通过**（约 40 s，含 jsdom 组件渲染） |
-| 覆盖率                 | `npm run test:coverage` | ✅ 语句 86.09%、分支 86.69%、函数 83.16%（阈值 78/85/78/78）       |
+| 单元 / 集成 / 组件测试 | `npm test`              | ✅ **39 个文件、223 个用例全部通过**（约 40 s，含 jsdom 组件渲染） |
+| 覆盖率                 | `npm run test:coverage` | ✅ 语句 86.14%、分支 86.79%、函数 83.27%（阈值 78/85/78/78）       |
 | 类型检查               | `npm run typecheck`     | ✅ 0 错误（`strict` + `noUnusedLocals`）                           |
 | 代码规范               | `npm run lint`          | ✅ 0 错误、0 警告                                                  |
 | 格式检查               | `npm run format:check`  | ✅ 全仓库符合 Prettier 配置                                        |
@@ -59,13 +59,13 @@
 | `tests/unit/renderer/vault-gate.store.test.ts`               | 4      | 按需解锁门控的 Promise 决议                                                                                                |
 | `tests/unit/renderer/format-validation.test.ts`              | 3      | 时间格式化、主密码长度校验（按码点计数）                                                                                   |
 | `tests/unit/renderer/components/password-generator.test.tsx` | 7      | 自动生成、强度条语义、复制、字符类型重算、生成失败、保存经门控/写库                                                        |
-| `tests/unit/renderer/components/vault-panel.test.tsx`        | 8      | 锁定态解锁、列表与倒计时、搜索、分类筛选、删除确认+撤销、错误重试、Ctrl+N、手动锁定                                        |
+| `tests/unit/renderer/components/vault-panel.test.tsx`        | 9      | 锁定态解锁、列表与倒计时、搜索、分类筛选、删除确认+撤销、错误重试、Ctrl+N、手动锁定                                        |
 | `tests/unit/renderer/components/vault-editor.test.tsx`       | 5      | 字段预填、提交成功清空、失败保留、未修改不打扰、修改后关闭需确认                                                           |
 | `tests/unit/renderer/components/vault-item.test.tsx`         | 5      | 详情字段/标签/时间戳、密码遮罩、复制账号与密码、复制失败提示、空字段占位                                                   |
 | `tests/unit/renderer/components/vault-access-panel.test.tsx` | 5      | 创建长度/一致性校验、创建前确认、取消不创建、解锁错误码文案、成功回调                                                      |
 | `tests/unit/renderer/components/settings.test.tsx`           | 9      | 锁定禁用与提示、关于区块/打开目录、手动检查更新（成功/失败）、主题与强调色、自动锁定修改、改主密码校验、导出、恢复二次确认 |
 | `tests/unit/renderer/components/common.test.tsx`             | 7      | 强度计语义、错误边界与兜底按钮、标题栏导航、工作台布局、按需解锁对话框                                                     |
-| `tests/unit/renderer/components/duplicate-guard.test.tsx`    | 6      | 无重复放行、确认保留/返回修改、未加载先拉取、excludeId、剪贴板工具                                                         |
+| `tests/unit/renderer/components/duplicate-guard.test.tsx`    | 7      | 无重复放行、确认保留/返回修改、未加载先拉取、excludeId、剪贴板工具                                                         |
 
 ---
 
@@ -208,7 +208,7 @@ base64 形态均**不存在**；`logs/main.log` 只记录 `[ipc] vault:unlock fa
 > 安全审查第一批（KDF 参数范围、备份大小限制、日志堆栈脱敏、锁库清理剪贴板、IPC 主框架校验，
 > 见 `crypto.service.test.ts` / `backup.service.test.ts` / `log.service.test.ts` / `lock-clipboard.test.ts` /
 > `restore-interruption.test.ts` / `ipc-handlers.test.ts`）、
-> React 组件渲染与交互（`tests/unit/renderer/components/*`，8 个文件 50 个用例）、覆盖率门槛
+> React 组件渲染与交互（`tests/unit/renderer/components/*`，8 个文件 52 个用例）、覆盖率门槛
 > （`@vitest/coverage-v8` + 阈值 78/85/78/78，CI 使用 `npm run test:coverage`）、真实产物 E2E 冒烟
 > （`tools/e2e-smoke.mjs`）。
 

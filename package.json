@@ -1,7 +1,7 @@
 {
   "name": "securepass",
   "productName": "SecurePass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline password generator and encrypted local vault",
   "private": true,
   "license": "MIT",

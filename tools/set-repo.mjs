@@ -7,7 +7,7 @@
  *   例：node tools/set-repo.mjs yourname/securepass
  *
  * 作用：
- *   - README.md / README_CN.md 中的 __REPO_URL__ 占位符替换为 https://github.com/<owner>/<repo>
+ *   - README.md 中的 __REPO_URL__ 占位符替换为 https://github.com/<owner>/<repo>
  *   - package.json 写入 repository / bugs / homepage
  *   - src/shared/constants.ts 的 REPOSITORY_SLUG 写成 <owner>/<repo>（手动检查更新要用）
  *   - 重复执行会把已有的 GitHub 地址替换成新地址（幂等）
@@ -26,7 +26,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = `https://github.com/${slug}`;
 const repoPattern = /https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/g;
 
-for (const file of ['README.md', 'README_CN.md']) {
+for (const file of ['README.md']) {
   const target = path.join(root, file);
   const before = await readFile(target, 'utf8');
   const after = before.replaceAll('__REPO_URL__', url).replace(repoPattern, url);

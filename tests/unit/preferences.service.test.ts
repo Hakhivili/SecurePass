@@ -66,6 +66,22 @@ describe('PreferencesService', () => {
     ).resolves.toMatchObject({ accent: 'emerald', generatorPosition: 'left' });
   });
 
+  it('并发更新不会互相覆盖', async () => {
+    // 主题、语言、强调色常常在同一帧里连续保存：读-改-写必须串行，否则后写入的旧快照会抹掉前一次
+    await Promise.all([
+      service.update({ theme: 'dark' }),
+      service.update({ language: 'en' }),
+      service.update({ accent: 'rose' }),
+    ]);
+
+    const fresh = new PreferencesService(filePath);
+    await expect(fresh.read()).resolves.toMatchObject({
+      theme: 'dark',
+      language: 'en',
+      accent: 'rose',
+    });
+  });
+
   it('非法值被规范化为默认值', async () => {
     await expect(
       service.update({ theme: 'neon' as never, language: 'fr' as never }),

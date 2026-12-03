@@ -62,6 +62,8 @@ function normalize(value: Partial<UiPreferences>): UiPreferences {
  * 未解锁（甚至尚未创建）时也能读写——应用启动后即可使用密码生成器。
  */
 export class PreferencesService {
+  private writeQueue: Promise<unknown> = Promise.resolve();
+
   constructor(private readonly filePath: string) {}
 
   async read(): Promise<UiPreferences> {
@@ -75,6 +77,17 @@ export class PreferencesService {
   }
 
   async update(patch: Partial<UiPreferences>): Promise<UiPreferences> {
+    // 串行化读-改-写：主题、语言、强调色可能在同一帧里连续保存，
+    // 并发执行会让后写入的一方用旧快照覆盖掉前一次的改动
+    const run = this.writeQueue.then(() => this.applyUpdate(patch));
+    this.writeQueue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  private async applyUpdate(patch: Partial<UiPreferences>): Promise<UiPreferences> {
     const current = await this.read();
     const next = normalize({
       theme: patch.theme ?? current.theme,

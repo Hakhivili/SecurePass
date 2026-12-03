@@ -239,6 +239,7 @@ const zhCN = {
   'vault.favorite': '收藏',
   'vault.allCategories': '全部分类',
   'vault.autoLockIn': '{minutes} 分钟后自动锁定',
+  'vault.autoLockInSeconds': '{seconds} 秒后自动锁定',
   'vault.autoLockHint': '没有任何操作时，密码库会自动锁定',
 
   // 编辑未保存时关闭
@@ -502,6 +503,7 @@ const en: Record<keyof typeof zhCN, string> = {
   'vault.favorite': 'Favorite',
   'vault.allCategories': 'All categories',
   'vault.autoLockIn': 'Auto-lock in {minutes} min',
+  'vault.autoLockInSeconds': 'Auto-lock in {seconds} s',
   'vault.autoLockHint': 'The vault locks itself when there is no activity',
 
   'editor.discardTitle': 'Discard unsaved changes?',

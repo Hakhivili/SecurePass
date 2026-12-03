@@ -74,6 +74,22 @@ describe('PasswordVault 面板', () => {
     ).toBeInTheDocument();
   });
 
+  it('倒计时不足一分钟时按秒显示', async () => {
+    useAuthStore.setState({ unlocked: true });
+    api.vault.status.mockResolvedValue({
+      initialized: true,
+      unlocked: true,
+      itemCount: 1,
+      autoLockAt: Date.now() + 42_000,
+    });
+
+    renderWithProviders(<PasswordVault />);
+
+    // 不足一分钟时按秒显示；具体秒数会随真实时钟流逝，这里只校验单位
+    expect(await screen.findByText(/^\d{1,2} 秒后自动锁定$/)).toBeInTheDocument();
+    expect(screen.queryByText(/分钟后自动锁定/)).not.toBeInTheDocument();
+  });
+
   it('搜索只匹配名称/账号/网址/标签，不匹配密码', async () => {
     useAuthStore.setState({ unlocked: true });
     api.vault.list.mockResolvedValue([

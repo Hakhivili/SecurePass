@@ -220,10 +220,16 @@ export default function PasswordVault(): JSX.Element {
     }
   };
 
-  const remainingMinutes =
-    autoLockAt === null
+  // 不足一分钟时按秒显示：否则倒计时会在最后一分钟一直停在「1 分钟后」
+  const remainingMs = autoLockAt === null ? null : Math.max(0, autoLockAt - Date.now());
+  const remainingLabel =
+    remainingMs === null
       ? null
-      : Math.max(1, Math.ceil((autoLockAt - Date.now()) / 60_000));
+      : remainingMs < 60_000
+        ? t('vault.autoLockInSeconds', {
+            seconds: Math.max(1, Math.ceil(remainingMs / 1000)),
+          })
+        : t('vault.autoLockIn', { minutes: Math.ceil(remainingMs / 60_000) });
 
   return (
     <>
@@ -243,9 +249,9 @@ export default function PasswordVault(): JSX.Element {
           )}
         </div>
         <div className="vault-toolbar-actions">
-          {remainingMinutes !== null && (
+          {remainingLabel !== null && (
             <span className="vault-autolock" title={t('vault.autoLockHint')}>
-              {t('vault.autoLockIn', { minutes: remainingMinutes })}
+              {remainingLabel}
             </span>
           )}
           <Button icon={<LockOutlined />} onClick={() => void lock()}>

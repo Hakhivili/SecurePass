@@ -1,7 +1,8 @@
 import { promises as fs } from 'node:fs';
+import fsSync from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WindowStateService } from '@main/services/window-state.service';
 
 /** 窗口大小/位置记忆：读不到或数据异常时必须安全回退，不能影响启动。 */
@@ -53,5 +54,21 @@ describe('WindowStateService', () => {
   it('缺少尺寸字段时视为无效记录', async () => {
     await fs.writeFile(filePath, JSON.stringify({ maximized: true }), 'utf8');
     expect(service.read()).toBeNull();
+  });
+
+  it('改名失败时保留旧文件，也不留下临时文件', async () => {
+    service.save({ x: 10, y: 20, width: 1200, height: 800, maximized: false });
+    const before = await fs.readFile(filePath, 'utf8');
+
+    const renameSync = vi.spyOn(fsSync, 'renameSync').mockImplementationOnce(() => {
+      throw new Error('EPERM');
+    });
+    service.save({ x: 999, y: 999, width: 1300, height: 900, maximized: false });
+    renameSync.mockRestore();
+
+    expect(await fs.readFile(filePath, 'utf8')).toBe(before);
+    expect(service.read()).toMatchObject({ x: 10, y: 20 });
+    const leftovers = (await fs.readdir(dir)).filter((name) => name.endsWith('.tmp'));
+    expect(leftovers).toEqual([]);
   });
 });

@@ -43,11 +43,22 @@ export class WindowStateService {
   }
 
   save(state: WindowState): void {
+    // 先写临时文件再改名：写到一半被中断时，旧的 window-state.json 仍然完好
+    const temporaryPath = `${this.filePath}.${process.pid}.tmp`;
     try {
       fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
-      fs.writeFileSync(this.filePath, JSON.stringify(state), 'utf8');
+      fs.writeFileSync(temporaryPath, JSON.stringify(state), {
+        encoding: 'utf8',
+        mode: 0o600,
+      });
+      fs.renameSync(temporaryPath, this.filePath);
     } catch {
       // 忽略：窗口状态不是关键数据
+      try {
+        fs.rmSync(temporaryPath, { force: true });
+      } catch {
+        // 清理失败也不影响使用
+      }
     }
   }
 }
