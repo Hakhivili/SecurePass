@@ -13,6 +13,15 @@
 SecurePass is an offline, cross-platform desktop password generator and encrypted local vault, built
 with Electron, React, TypeScript and Vite.
 
+### Screenshots
+
+| Workbench                                                        | Settings                                   |
+| ---------------------------------------------------------------- | ------------------------------------------ |
+| ![Workbench with generator and vault](docs/images/workbench.png) | ![Settings page](docs/images/settings.png) |
+
+Both screenshots come from the packaged Windows build (dark theme, default accent colour) with a few
+throwaway records created for the occasion.
+
 ### Download
 
 Prebuilt installers are attached to every [release](https://github.com/Hakhivili/SecurePass/releases)
@@ -122,6 +131,7 @@ tools/         Icon, SBOM, preflight, third-party notice and end-to-end smoke sc
 | [PRIVACY.md](PRIVACY.md)                                         | Privacy policy: the only network request and log redaction            |
 | [SECURITY.md](SECURITY.md)                                       | Threat model, crypto parameters, how to report a vulnerability        |
 | [docs/MAINTENANCE.zh-CN.md](docs/MAINTENANCE.zh-CN.md)           | 永久开源承诺、维护状态与安全支持窗口                                  |
+| [docs/REPOSITORY-SETUP.zh-CN.md](docs/REPOSITORY-SETUP.zh-CN.md) | 标签、里程碑、分支保护与安全设置（只能在网页上做的部分）              |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)                 | Licenses of bundled dependencies                                      |
 
 ### Vault Location
@@ -145,6 +155,12 @@ SecurePass 是个离线密码管理器。记录全部存在你自己电脑上的
 
 先把现在**做不到**的事说明白：不能同步、没有浏览器插件、导不进别的管理器的数据、没有两步验证码、
 没有恢复码。主密码忘了就是真忘了——我手上没有你任何数据，也就没法替你找回。
+
+界面长这样（深色主题、默认强调色；里面的记录是临时编的）：
+
+| 工作台                                               | 设置                                |
+| ---------------------------------------------------- | ----------------------------------- |
+| ![工作台：生成器与密码库](docs/images/workbench.png) | ![设置页](docs/images/settings.png) |
 
 ### 下载和安装
 
@@ -221,6 +237,9 @@ tools/         图标生成、SBOM、发布自检、第三方许可汇总、真�
 - Linux：`~/.config/SecurePass/vault.securepass`
 
 卸载不会删这个目录。想彻底清干净，先备份再手动删。
+
+文档都在 `docs/` 里：用户手册、架构说明、IPC 接口、发布流程、三个里程碑，以及一份只在网页上
+点几下才能完成的仓库设置清单（标签、里程碑、分支保护）。
 
 ### 许可与免责
 

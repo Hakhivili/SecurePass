@@ -21,6 +21,8 @@ All notable changes to this project are documented in this file.
   export a diagnostics bundle: runtime versions, data-folder path, non-secret settings, the last 200
   log lines and the list of crash-dump files. Record contents and the master password are not part of
   the bundle, and nothing is uploaded when exporting.
+- README now shows two screenshots (`docs/images/workbench.png`, `docs/images/settings.png`) captured
+  from the packaged Windows build with throwaway sample records.
 
 ## [0.1.1] - 2026-12-03
 

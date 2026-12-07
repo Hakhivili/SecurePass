@@ -51,8 +51,8 @@
 | 发布检查清单             | `tools/preflight.mjs` 自动核对版本号/CHANGELOG/说明/图标/slug/锁文件/工作区，其余人工项见 RELEASING §4  | ✅ 0.1.2        |
 | 剪贴板历史提示           | 设置页与用户手册说明「自动清空 ≠ 删除系统剪贴板历史」（`writeBuffer` 会覆盖整个剪贴板，排除标记做不成） | ✅ 0.1.2        |
 | 「编辑 ≠ 修改真实账户」  | 编辑器提示条 + 用户手册边界说明                                                                         | ✅ 0.1.2        |
-| Issue 标签 + Milestone   | 建仓库后配置（含 `good first issue`、本里程碑对应 milestone）                                           | 待做            |
-| README 截图              | 需要用户提供或授权截取的界面图                                                                          | 待定            |
+| Issue 标签 + Milestone   | 清单见 `docs/REPOSITORY-SETUP.zh-CN.md`（网页操作，脚本改不了）                                         | 待网页配置      |
+| README 截图              | `docs/images/workbench.png`、`docs/images/settings.png`，取自打包产物（深色主题、示例记录）             | ✅ 0.1.2        |
 
 ## 2. 里程碑二：覆盖个人日常使用的所有场景（真正好用）
 
