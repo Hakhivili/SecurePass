@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-07
+
 ### Added
 
 - Clipboard settings now say plainly that Windows clipboard history (Win+V) and cloud sync keep
@@ -23,6 +25,8 @@ All notable changes to this project are documented in this file.
   the bundle, and nothing is uploaded when exporting.
 - README now shows two screenshots (`docs/images/workbench.png`, `docs/images/settings.png`) captured
   from the packaged Windows build with throwaway sample records.
+- `docs/REPOSITORY-SETUP.zh-CN.md` lists the labels, milestones, branch protection and security
+  settings that only exist in the GitHub web UI.
 
 ## [0.1.1] - 2026-12-03
 
