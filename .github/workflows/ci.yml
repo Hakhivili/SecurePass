@@ -25,6 +25,8 @@ jobs:
       - run: npm run lint
       - run: npm run test:coverage
       - run: npm run build
+      # SBOM 生成器必须能在干净环境跑通，否则发布时会少一个资产
+      - run: node tools/generate-sbom.mjs --out "$RUNNER_TEMP/sbom.cdx.json"
 
   package-smoke:
     # 打包冒烟：确认主进程与渲染层产物能被 electron-builder 打进 asar，

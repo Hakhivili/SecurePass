@@ -94,6 +94,11 @@ jobs:
           app=$(find release -maxdepth 3 -name 'SecurePass.app' -print -quit)
           codesign --verify --deep --strict --verbose=2 "$app"
 
+      # 物料清单：列出发行版实际包含的运行时依赖，作为发布资产一起公开
+      - name: Generate SBOM
+        shell: bash
+        run: node tools/generate-sbom.mjs --out release/sbom.cdx.json
+
       - name: Strip unpacked directory
         shell: bash
         run: rm -rf release/*-unpacked release/*.blockmap release/*.app release/builder-*.yml

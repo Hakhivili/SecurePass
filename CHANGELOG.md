@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file.
   switch.
 - Editing an existing record shows a note that only the local record changes; the account on the
   website does not follow along.
+- `tools/generate-sbom.mjs` writes a CycloneDX 1.5 SBOM of the runtime dependencies; CI runs it on
+  every push and the release workflow attaches `sbom.cdx.json` to the published assets.
+- `tools/preflight.mjs` checks the version, changelog entry, release notes, icons, repository slug,
+  lockfile and working tree before tagging, so the release steps no longer rely on memory.
 
 ## [0.1.1] - 2026-12-03
 

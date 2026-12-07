@@ -18,7 +18,9 @@
    npm run build
    ```
 
-4. 提交：`git commit -am "chore(release): vX.Y.Z"`。
+4. 跑发布前自检：`node tools/preflight.mjs --tag vX.Y.Z`（检查版本号、CHANGELOG、发布说明、
+   图标、仓库 slug、锁文件是否同步，工作区是否干净；退出码非 0 就别往下走）；
+5. 提交：`git commit -am "chore(release): vX.Y.Z"`。
 
 ## 2. 打标签
 
@@ -36,7 +38,8 @@ git push origin main --follow-tags
 1. 在 `windows-latest` 上执行 `npm ci` → `npm pkg set version=<tag 去掉 v>` → `npm run package`
    （macOS / Linux 尚未真机验证，暂时只发 Windows 产物；恢复方法见工作流里的注释）；
 2. 删除 `*-unpacked` 目录与 `.blockmap`，把安装包上传为构建产物；
-3. 合并产物，生成 `SHA256SUMS.txt`；
+3. 生成 `sbom.cdx.json`（CycloneDX 1.5，列出发行版实际包含的运行时依赖）并合并产物，
+   生成 `SHA256SUMS.txt`；
 4. 用 `gh release create` 创建 Release 并上传全部文件：如果存在
    `docs/release-notes/<tag>.md`（例如 `docs/release-notes/v0.1.0.md`），就用它作为发布说明，
    否则由 GitHub 依据提交自动生成。
@@ -61,7 +64,7 @@ Azure Trusted Signing、macOS 公证）见 **`docs/SIGNING.zh-CN.md`**。
 
 ## 4. 发布后核对
 
-- [ ] Release 页面包含三平台安装包与 `SHA256SUMS.txt`；
+- [ ] Release 页面包含三平台安装包、`SHA256SUMS.txt` 与 `sbom.cdx.json`；
 - [ ] 在 Windows 上实际安装一次，确认窗口、图标、版本信息（`属性 → 详细信息`）正确；
 - [ ] 已签名时确认签名有效：
       `Get-AuthenticodeSignature .\SecurePass-0.1.0-win-x64.exe`（`Status` 应为 `Valid`）；

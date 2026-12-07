@@ -105,7 +105,7 @@ src/
   preload/     Context-isolated bridge exposed as window.securepass
   renderer/    React UI, Zustand stores and renderer helpers
   shared/      Types, constants and error codes shared by all processes
-tools/         Icon, third-party notice and end-to-end smoke scripts
+tools/         Icon, SBOM, preflight, third-party notice and end-to-end smoke scripts
 ```
 
 ### Documentation
@@ -211,7 +211,7 @@ src/main       Electron 主进程：安全策略、存储、加密、备份、IP
 src/preload    预加载桥，暴露成 window.securepass
 src/renderer   React 界面、状态管理与工具函数
 src/shared     三个进程共用的类型、常量、错误码
-tools/         图标生成、第三方许可汇总、真实产物冒烟脚本
+tools/         图标生成、SBOM、发布自检、第三方许可汇总、真实产物冒烟脚本
 ```
 
 ### 数据放在哪

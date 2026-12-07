@@ -40,19 +40,19 @@
 
 ### 1.3 0.2.0（进行中，发布前置）
 
-| 项目                     | 说明                                                                                         | 状态            |
-| ------------------------ | -------------------------------------------------------------------------------------------- | --------------- |
-| 手动检查更新             | 设置 → 关于 → 「检查更新」，只在点击时匿名请求 GitHub 公开接口                               | ✅              |
-| 隐私 / 维护 / 路线图文档 | `docs/PRIVACY.zh-CN.md`、`docs/MAINTENANCE.zh-CN.md`、本文件                                 | ✅              |
-| 代码签名                 | SignPath Foundation（开源免费）接入 `release.yml`；拿不到签名则保持未签名 + `SHA256SUMS.txt` | 待 slug         |
-| 仓库元数据               | `repository` / `bugs` / `homepage`、README 徽章与链接、`REPOSITORY_SLUG`                     | 待用户名+仓库名 |
-| 本地崩溃诊断             | `crashReporter` 只写数据目录、不上传；「导出诊断包」（日志 + 版本 + 系统信息）               | 待做            |
-| SBOM                     | CI 生成 CycloneDX `sbom.json`，随 Release 附带                                               | 待做            |
-| 发布检查清单             | `docs/RELEASING.zh-CN.md` 增补逐项打勾表                                                     | 待做            |
-| 剪贴板历史提示           | 首次复制与设置页提示「自动清空 ≠ 删除系统剪贴板历史」；尝试设置排除标记                      | 待做            |
-| 「编辑 ≠ 修改真实账户」  | 编辑器与用户手册各一句边界说明                                                               | 待做            |
-| Issue 标签 + Milestone   | 建仓库后配置（含 `good first issue`、本里程碑对应 milestone）                                | 待做            |
-| README 截图              | 需要用户提供或授权截取的界面图                                                               | 待定            |
+| 项目                     | 说明                                                                                                    | 状态            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- | --------------- |
+| 手动检查更新             | 设置 → 关于 → 「检查更新」，只在点击时匿名请求 GitHub 公开接口                                          | ✅              |
+| 隐私 / 维护 / 路线图文档 | `docs/PRIVACY.zh-CN.md`、`docs/MAINTENANCE.zh-CN.md`、本文件                                            | ✅              |
+| 代码签名                 | SignPath Foundation（开源免费）接入 `release.yml`；拿不到签名则保持未签名 + `SHA256SUMS.txt`            | 待 slug         |
+| 仓库元数据               | `repository` / `bugs` / `homepage`、README 徽章与链接、`REPOSITORY_SLUG`                                | 待用户名+仓库名 |
+| 本地崩溃诊断             | `crashReporter` 只写数据目录、不上传；「导出诊断包」（日志 + 版本 + 系统信息）                          | 待做            |
+| SBOM                     | `tools/generate-sbom.mjs` 生成 CycloneDX 1.5 `sbom.cdx.json`，CI 与 Release 都会调用                    | ✅ 0.1.2        |
+| 发布检查清单             | `tools/preflight.mjs` 自动核对版本号/CHANGELOG/说明/图标/slug/锁文件/工作区，其余人工项见 RELEASING §4  | ✅ 0.1.2        |
+| 剪贴板历史提示           | 设置页与用户手册说明「自动清空 ≠ 删除系统剪贴板历史」（`writeBuffer` 会覆盖整个剪贴板，排除标记做不成） | ✅ 0.1.2        |
+| 「编辑 ≠ 修改真实账户」  | 编辑器提示条 + 用户手册边界说明                                                                         | ✅ 0.1.2        |
+| Issue 标签 + Milestone   | 建仓库后配置（含 `good first issue`、本里程碑对应 milestone）                                           | 待做            |
+| README 截图              | 需要用户提供或授权截取的界面图                                                                          | 待定            |
 
 ## 2. 里程碑二：覆盖个人日常使用的所有场景（真正好用）
 
