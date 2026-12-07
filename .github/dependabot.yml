@@ -5,7 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # 新账号 Actions 并发很低，PR 一多就会把 check 队列堵死（macOS 任务曾排队 15 分钟后被取消）
+    open-pull-requests-limit: 4
     commit-message:
       prefix: chore(deps)
     groups:
@@ -34,10 +35,33 @@ updates:
       - dependency-name: electron
         update-types:
           - version-update:semver-major
+      # React 19 / antd 主版本需要成组评估，单独自动跳会直接打挂渲染层
+      - dependency-name: react
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react-dom
+        update-types:
+          - version-update:semver-major
+      # jsdom 25 → 31、@types/node 22 → 26 这类跨代升级需要单独验证（测试环境依赖 Node 类型面）
+      - dependency-name: jsdom
+        update-types:
+          - version-update:semver-major
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+      # TypeScript 大版本会带来一批新的类型错误，等 M3 收尾时统一升
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 2
     commit-message:
       prefix: chore(ci)
+    groups:
+      actions:
+        patterns:
+          - actions/*
