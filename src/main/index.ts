@@ -1,11 +1,11 @@
-import { app, BrowserWindow, nativeTheme, powerMonitor } from 'electron';
+import { app, BrowserWindow, crashReporter, nativeTheme, powerMonitor } from 'electron';
 import path from 'node:path';
 import { createAppContext } from './app-context';
 import { registerIpcHandlers } from './ipc';
 import { applyGlobalSecurityPolicies, applySecurityPolicies } from './security';
 import { initLogger, logError, logInfo } from './services/log.service';
 import { createMainWindow } from './window';
-import { THEME_CHROME } from '@shared/constants';
+import { APP_NAME, THEME_CHROME } from '@shared/constants';
 import { IPC } from '@shared/types';
 
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
@@ -19,6 +19,15 @@ if (!gotSingleInstanceLock) {
 
   initLogger(path.join(context.paths.baseDir, 'logs'));
   logInfo('应用启动', { version: app.getVersion(), platform: process.platform });
+
+  // 崩溃转储只落在本机（Electron 默认写到 userData 下的 Crashpad 目录），绝不上传；
+  // 设置页可以手动导出诊断包，导出内容只列转储文件名与大小，原始 dump 始终留在本机。
+  crashReporter.start({
+    uploadToServer: false,
+    compress: true,
+    productName: APP_NAME,
+    companyName: 'SecurePass Contributors',
+  });
 
   // 主进程兜底日志：任何未捕获异常都写入日志文件，避免静默退出。
   process.on('uncaughtException', (error) => {

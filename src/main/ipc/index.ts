@@ -1,8 +1,11 @@
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { DEFAULT_SETTINGS } from '@shared/types';
 import type {
   AppInfo,
   AppSettings,
+  DiagnosticsExportResult,
   PasswordConfig,
   TitleBarOverlayOptions,
   UiPreferences,
@@ -14,7 +17,12 @@ import type {
 import { AppError, ErrorCode, isAppError } from '@shared/errors';
 import { IPC } from '@shared/types';
 import type { AppContext } from '../app-context';
-import { logError } from '../services/log.service';
+import { logError, readLogTail } from '../services/log.service';
+import {
+  buildDiagnosticsReport,
+  collectCrashDumps,
+  diagnosticsFileName,
+} from '../services/diagnostics.service';
 import { checkForUpdate } from '../services/update.service';
 
 type MainWindowProvider = () => BrowserWindow | null;
@@ -131,6 +139,36 @@ export function registerIpcHandlers(
     }
   });
   handle(IPC.appCheckUpdate, () => checkForUpdate({ currentVersion: app.getVersion() }));
+  handle(IPC.appExportDiagnostics, async (): Promise<DiagnosticsExportResult> => {
+    const window = getMainWindow();
+    const defaultPath = path.join(context.paths.baseDir, diagnosticsFileName());
+    const result = window
+      ? await dialog.showSaveDialog(window, {
+          title: '导出诊断包',
+          defaultPath,
+          filters: [{ name: 'JSON', extensions: ['json'] }],
+        })
+      : await dialog.showSaveDialog({ title: '导出诊断包', defaultPath });
+    if (result.canceled || !result.filePath) {
+      return { canceled: true, path: null };
+    }
+
+    const status = await context.vault.status();
+    const report = buildDiagnosticsReport({
+      app: appInfo(context),
+      vaultStatus: status,
+      // 锁定时不把默认值当真实配置写进诊断包
+      settings: status.unlocked ? await readSettings(context) : null,
+      preferences: await context.preferences.read(),
+      logLines: await readLogTail(),
+      crashDumps: await collectCrashDumps(app.getPath('crashDumps')),
+    });
+    await writeFile(result.filePath, `${JSON.stringify(report, null, 2)}\n`, {
+      encoding: 'utf8',
+      mode: 0o600,
+    });
+    return { canceled: false, path: result.filePath };
+  });
   handle(IPC.appOpenExternal, async (url) => {
     const target = assertString(url, '链接');
     let parsed: URL;

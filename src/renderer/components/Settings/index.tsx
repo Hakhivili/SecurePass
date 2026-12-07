@@ -76,6 +76,17 @@ export default function Settings(): JSX.Element {
     }
   };
 
+  /** 导出诊断包：位置由用户在系统对话框里选，主进程只写不读。 */
+  const exportDiagnostics = async () => {
+    try {
+      const result = await getApi().app.exportDiagnostics();
+      if (result.canceled) return;
+      message.success(t('settings.diagnosticsSaved', { path: result.path ?? '' }));
+    } catch (error) {
+      message.error(getErrorMessage(error, t));
+    }
+  };
+
   /** 手动检查更新：只有点击才会发起一次 GitHub 公开接口请求。 */
   const checkUpdate = async () => {
     setChecking(true);
@@ -441,6 +452,15 @@ export default function Settings(): JSX.Element {
               </span>
             </div>
             <p className="auth-help">{t('settings.updateHint')}</p>
+            <div className="settings-about-row">
+              <span className="settings-about-label">{t('settings.diagnostics')}</span>
+              <span className="settings-about-value settings-about-actions">
+                <Button size="small" onClick={() => void exportDiagnostics()}>
+                  {t('settings.exportDiagnostics')}
+                </Button>
+              </span>
+            </div>
+            <p className="auth-help">{t('settings.diagnosticsHint')}</p>
             <p className="auth-help">{t('settings.aboutHelp')}</p>
           </div>
         </Card>

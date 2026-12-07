@@ -103,6 +103,28 @@ describe('Settings 设置页', () => {
     expect(await screen.findByText('无法连接 GitHub')).toBeInTheDocument();
   });
 
+  it('导出诊断包后提示保存位置，取消时不提示', async () => {
+    renderWithProviders(<Settings />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: new RegExp(t('settings.exportDiagnostics')) }),
+    );
+    await waitFor(() => expect(api.app.exportDiagnostics).toHaveBeenCalledTimes(1));
+    expect(
+      await screen.findByText(
+        t('settings.diagnosticsSaved', { path: 'C:\\diagnostics.json' }),
+      ),
+    ).toBeInTheDocument();
+
+    api.app.exportDiagnostics.mockResolvedValue({ canceled: true, path: null });
+    fireEvent.click(
+      screen.getByRole('button', { name: new RegExp(t('settings.exportDiagnostics')) }),
+    );
+    await waitFor(() => expect(api.app.exportDiagnostics).toHaveBeenCalledTimes(2));
+    // 用户取消时不应弹任何提示
+    await waitFor(() => expect(screen.queryAllByText(/diagnosticsSaved/).length).toBe(0));
+  });
+
   it('切换主题与强调色写入界面偏好', async () => {
     renderWithProviders(<Settings />);
     await waitFor(() => expect(api.uiPreferences.get).toHaveBeenCalled());

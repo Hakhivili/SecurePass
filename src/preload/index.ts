@@ -53,6 +53,7 @@ const api: SecurePassApi = {
     openDataDir: () => invoke(IPC.appOpenDataDir),
     checkUpdate: () => invoke(IPC.appCheckUpdate),
     openExternal: (url) => invoke(IPC.appOpenExternal, url),
+    exportDiagnostics: () => invoke(IPC.appExportDiagnostics),
   },
   events: {
     onLocked: (callback) => {

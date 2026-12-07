@@ -17,6 +17,10 @@ All notable changes to this project are documented in this file.
   every push and the release workflow attaches `sbom.cdx.json` to the published assets.
 - `tools/preflight.mjs` checks the version, changelog entry, release notes, icons, repository slug,
   lockfile and working tree before tagging, so the release steps no longer rely on memory.
+- Crash reporting now writes local dumps only (`uploadToServer: false`), and Settings → About can
+  export a diagnostics bundle: runtime versions, data-folder path, non-secret settings, the last 200
+  log lines and the list of crash-dump files. Record contents and the master password are not part of
+  the bundle, and nothing is uploaded when exporting.
 
 ## [0.1.1] - 2026-12-03
 

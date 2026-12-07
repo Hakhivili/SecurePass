@@ -99,12 +99,13 @@ interface UiPreferences {
 
 ## app
 
-| 方法              | 说明                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| `info()`          | 返回 `{ name, version, electron, chrome, node, dataDir, platform }`（关于面板）                   |
-| `openDataDir()`   | 在系统文件管理器中打开数据目录                                                                    |
-| `checkUpdate()`   | 手动检查更新：`GET https://api.github.com/repos/<slug>/releases/latest`，返回 `UpdateCheckResult` |
-| `openExternal(u)` | 用系统浏览器打开链接；**只接受 `https://github.com/...`**，其它协议或主机返回 `INVALID_INPUT`     |
+| 方法                  | 说明                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `info()`              | 返回 `{ name, version, electron, chrome, node, dataDir, platform }`（关于面板）                     |
+| `openDataDir()`       | 在系统文件管理器中打开数据目录                                                                      |
+| `checkUpdate()`       | 手动检查更新：`GET https://api.github.com/repos/<slug>/releases/latest`，返回 `UpdateCheckResult`   |
+| `openExternal(u)`     | 用系统浏览器打开链接；**只接受 `https://github.com/...`**，其它协议或主机返回 `INVALID_INPUT`       |
+| `exportDiagnostics()` | 弹出保存对话框，把运行环境、配置项、日志尾部与崩溃转储清单写成 JSON；返回 `DiagnosticsExportResult` |
 
 `UpdateCheckResult`：
 
@@ -124,6 +125,36 @@ interface UpdateCheckResult {
 - 只有用户点击「检查更新」时才会发起请求，应用启动、锁定、解锁过程中都不联网；
 - 请求为匿名 GET（无凭据、无请求体），超时 8 秒，失败不重试；
 - 仓库地址来自 `src/shared/constants.ts` 的 `REPOSITORY_SLUG`，由 `node tools/set-repo.mjs <owner>/<repo>` 写入；仍是占位符时直接返回 `UPDATE_CHECK_FAILED`，不会向未知地址发请求。
+
+`DiagnosticsExportResult`：
+
+```ts
+interface DiagnosticsExportResult {
+  canceled: boolean;
+  path: string | null; // 用户取消时为 null
+}
+```
+
+诊断包的内容由 `src/main/services/diagnostics.service.ts` 的 `buildDiagnosticsReport` 组装：
+
+```ts
+interface DiagnosticsReport {
+  generatedAt: string;
+  app: AppInfo; // 版本/Electron/Chromium/Node/数据目录/平台
+  vault: { initialized: boolean; unlocked: boolean; itemCount: number };
+  settings: AppSettings | null; // 锁定状态下为 null，不把默认值当真实配置
+  preferences: UiPreferences;
+  crashDumps: { file: string; sizeBytes: number; modifiedAt: string }[];
+  logLines: string[]; // 日志尾部 200 行，写盘时与读取时各脱敏一次
+  notes: string[];
+}
+```
+
+约束：
+
+- 诊断包**不含**记录内容、主密码、密钥，也不含 `autoLockAt` 这类使用习惯数据；
+- 只由用户点击「设置 → 关于 → 导出诊断包」触发，保存位置由用户在系统对话框里选；
+- 崩溃转储本身留在本机（Electron 默认目录 `app.getPath('crashDumps')`），诊断包只列文件名与大小。
 
 ## clipboard
 

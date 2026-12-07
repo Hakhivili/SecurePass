@@ -1,3 +1,6 @@
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppError, ErrorCode } from '@shared/errors';
 import { IPC } from '@shared/types';
@@ -8,6 +11,8 @@ const electronStub = vi.hoisted(() => ({
   setTitleBarOverlay: vi.fn(),
   openPath: vi.fn(),
   openExternal: vi.fn(),
+  showSaveDialog: vi.fn(),
+  crashDumpsPath: 'C:\\Users\\me\\AppData\\Roaming\\SecurePass\\Crashpad',
 }));
 
 vi.mock('electron', () => ({
@@ -22,7 +27,12 @@ vi.mock('electron', () => ({
   BrowserWindow: {
     fromWebContents: () => ({ setTitleBarOverlay: electronStub.setTitleBarOverlay }),
   },
-  app: { getName: () => 'SecurePass', getVersion: () => '0.1.0' },
+  app: {
+    getName: () => 'SecurePass',
+    getVersion: () => '0.1.0',
+    getPath: () => electronStub.crashDumpsPath,
+  },
+  dialog: { showSaveDialog: electronStub.showSaveDialog },
   shell: {
     openPath: electronStub.openPath,
     openExternal: electronStub.openExternal,
@@ -44,11 +54,30 @@ function createContext(overrides: Partial<ContextStub['vault']> = {}) {
   const vault = {
     exists: vi.fn(async () => true),
     list: vi.fn(async () => []),
-    status: vi.fn(async () => ({ unlocked: true })),
-    getSettings: vi.fn(async () => ({})),
+    status: vi.fn(async () => ({
+      initialized: true,
+      unlocked: true,
+      itemCount: 3,
+      autoLockAt: null,
+    })),
+    getSettings: vi.fn(async () => ({
+      autoLockTimeoutMinutes: 5,
+      clearClipboardSeconds: 30,
+    })),
     ...overrides,
   };
-  const context = { vault, paths: { baseDir: 'C:\\data' } } as unknown as AppContext;
+  const context = {
+    vault,
+    paths: { baseDir: 'C:\\data' },
+    preferences: {
+      read: vi.fn(async () => ({
+        theme: 'dark',
+        language: 'zh-CN',
+        accent: 'indigo',
+        generatorPosition: 'top',
+      })),
+    },
+  } as unknown as AppContext;
   return { context, vault };
 }
 
@@ -68,6 +97,7 @@ beforeEach(() => {
   electronStub.setTitleBarOverlay.mockClear();
   electronStub.openPath.mockReset();
   electronStub.openPath.mockResolvedValue('');
+  electronStub.showSaveDialog.mockReset();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 });
 
@@ -230,5 +260,59 @@ describe('registerIpcHandlers', () => {
       expect(result.error.code).toBe(ErrorCode.InvalidInput);
     }
     expect(electronStub.openExternal).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('diagnostics export', () => {
+  it('writes a report without record contents and keeps the file private', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'securepass-diag-'));
+    const target = path.join(dir, 'diag.json');
+    electronStub.showSaveDialog.mockResolvedValue({ canceled: false, filePath: target });
+
+    const { context } = createContext();
+    registerIpcHandlers(context, () => mainWindow as never);
+
+    const result = (await invoke(IPC.appExportDiagnostics, trustedEvent)) as {
+      ok: boolean;
+      data: { canceled: boolean; path: string | null };
+    };
+
+    expect(result.ok).toBe(true);
+    expect(result.data).toEqual({ canceled: false, path: target });
+
+    const text = await readFile(target, 'utf8');
+    const report = JSON.parse(text) as Record<string, unknown>;
+    expect(report.generatedAt).toEqual(expect.any(String));
+    expect(report.vault).toEqual({ initialized: true, unlocked: true, itemCount: 3 });
+    expect(report.settings).toEqual({
+      autoLockTimeoutMinutes: 5,
+      clearClipboardSeconds: 30,
+    });
+    expect(report.preferences).toMatchObject({ theme: 'dark', language: 'zh-CN' });
+    expect(report.crashDumps).toEqual([]);
+    expect(text).not.toMatch(/masterPassword|"items"|password/i);
+
+    // Windows 不按 POSIX 权限位存 ACL，只有类 Unix 平台能这样断言
+    if (process.platform !== 'win32') {
+      const mode = (await stat(target)).mode & 0o777;
+      expect(mode).toBe(0o600);
+    }
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('writes nothing when the user cancels the dialog', async () => {
+    electronStub.showSaveDialog.mockResolvedValue({
+      canceled: true,
+      filePath: undefined,
+    });
+    const { context } = createContext();
+    registerIpcHandlers(context, () => mainWindow as never);
+
+    const result = (await invoke(IPC.appExportDiagnostics, trustedEvent)) as {
+      ok: boolean;
+      data: { canceled: boolean; path: string | null };
+    };
+
+    expect(result.data).toEqual({ canceled: true, path: null });
   });
 });

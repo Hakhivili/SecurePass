@@ -14,8 +14,8 @@
 
 | 检查项                 | 命令                    | 结果                                                               |
 | ---------------------- | ----------------------- | ------------------------------------------------------------------ |
-| 单元 / 集成 / 组件测试 | `npm test`              | ✅ **39 个文件、225 个用例全部通过**（约 40 s，含 jsdom 组件渲染） |
-| 覆盖率                 | `npm run test:coverage` | ✅ 语句 86.22%、分支 86.80%、函数 83.27%（阈值 78/85/78/78）       |
+| 单元 / 集成 / 组件测试 | `npm test`              | ✅ **40 个文件、233 个用例全部通过**（约 40 s，含 jsdom 组件渲染） |
+| 覆盖率                 | `npm run test:coverage` | ✅ 语句 86.60%、分支 86.33%、函数 84.29%（阈值 78/85/78/78）       |
 | 类型检查               | `npm run typecheck`     | ✅ 0 错误（`strict` + `noUnusedLocals`）                           |
 | 代码规范               | `npm run lint`          | ✅ 0 错误、0 警告                                                  |
 | 格式检查               | `npm run format:check`  | ✅ 全仓库符合 Prettier 配置                                        |
@@ -208,7 +208,7 @@ base64 形态均**不存在**；`logs/main.log` 只记录 `[ipc] vault:unlock fa
 > 安全审查第一批（KDF 参数范围、备份大小限制、日志堆栈脱敏、锁库清理剪贴板、IPC 主框架校验，
 > 见 `crypto.service.test.ts` / `backup.service.test.ts` / `log.service.test.ts` / `lock-clipboard.test.ts` /
 > `restore-interruption.test.ts` / `ipc-handlers.test.ts`）、
-> React 组件渲染与交互（`tests/unit/renderer/components/*`，8 个文件 54 个用例）、覆盖率门槛
+> React 组件渲染与交互（`tests/unit/renderer/components/*`，8 个文件 55 个用例）、覆盖率门槛
 > （`@vitest/coverage-v8` + 阈值 78/85/78/78，CI 使用 `npm run test:coverage`）、真实产物 E2E 冒烟
 > （`tools/e2e-smoke.mjs`）。
 

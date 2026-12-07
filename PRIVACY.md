@@ -38,6 +38,17 @@ The About panel in Settings opens this directory for you.
 
 Logs are never uploaded automatically; you decide whether to attach one to a bug report.
 
+## 2.1 Crash dumps and the diagnostics bundle
+
+- If a process crashes, Electron's crash reporter writes a dump to the app's own data folder
+  (`app.getPath('crashDumps')`, under `%APPDATA%\SecurePass` on Windows). `uploadToServer` is `false`
+  and the app has no reporting endpoint, so dumps stay on your disk;
+- “Settings → About → Export diagnostics” is a **manual** action: it opens a save dialog and writes one
+  JSON file wherever you choose. It contains the app/runtime versions, the data-folder path, the
+  non-secret settings, the UI preferences, the last 200 log lines (already redacted) and the **names and
+  sizes** of crash dumps — never the dump contents, never entry data, never the master password;
+- Nothing is sent anywhere by that export: the file is yours to review before attaching it to an issue.
+
 ## 3. The only network request: manual update check
 
 - Triggered **only** when you click “Check for updates” in Settings → About;

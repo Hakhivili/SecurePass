@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const MAX_LOG_BYTES = 512 * 1024;
@@ -33,6 +34,26 @@ export function getLogFilePath(): string | null {
 
 export function closeLogger(): void {
   logFilePath = null;
+}
+
+/**
+ * 读日志尾部若干行，供诊断包使用。
+ *
+ * 返回的是已经写进文件的文本（写盘时已脱敏），这里再走一次 `redactSecrets` 兜底，
+ * 以免日志轮转前的旧内容漏过新的规则。
+ */
+export async function readLogTail(maxLines = 200): Promise<string[]> {
+  if (!logFilePath) return [];
+  try {
+    const text = await readFile(logFilePath, 'utf8');
+    return text
+      .split(/\r?\n/)
+      .filter((line) => line.trim() !== '')
+      .slice(-maxLines)
+      .map((line) => redactSecrets(line));
+  } catch {
+    return [];
+  }
 }
 
 export function logInfo(message: string, detail?: unknown): void {

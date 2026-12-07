@@ -1,7 +1,7 @@
 # SecurePass
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-225%20passing-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
+[![Tests](https://img.shields.io/badge/tests-233%20passing-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
 [![Coverage](https://img.shields.io/badge/coverage-86%25-brightgreen.svg)](docs/TEST-REPORT.zh-CN.md)
 
 **English** ｜ [简体中文](#简体中文)
@@ -81,7 +81,7 @@ Quality checks:
 npm run typecheck
 npm run lint
 npm run format:check
-npm test              # 39 files / 225 tests
+npm test              # 40 files / 233 tests
 npm run test:coverage # thresholds: 78 / 85 / 78 / 78
 npm run build
 ```

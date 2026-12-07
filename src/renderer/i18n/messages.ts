@@ -274,6 +274,11 @@ const zhCN = {
   'settings.updateAvailable': '发现新版本 {version}',
   'settings.openRelease': '打开发布页（{version}）',
   'settings.updateHint': '只在你点击时访问 GitHub 公开版本接口，不上传任何信息。',
+  'settings.diagnostics': '诊断包',
+  'settings.exportDiagnostics': '导出诊断包',
+  'settings.diagnosticsHint':
+    '导出的文件在你自己选的位置，包含运行环境、配置项与日志尾部，不含记录内容和主密码。',
+  'settings.diagnosticsSaved': '诊断包已保存到 {path}',
 
   'strength.label': '密码强度',
 } as const;
@@ -541,6 +546,11 @@ const en: Record<keyof typeof zhCN, string> = {
   'settings.openRelease': 'Open release page ({version})',
   'settings.updateHint':
     'Contacts the public GitHub release API only when you click, and uploads nothing.',
+  'settings.diagnostics': 'Diagnostics',
+  'settings.exportDiagnostics': 'Export diagnostics',
+  'settings.diagnosticsHint':
+    'Saved wherever you choose. It holds the runtime, settings and the tail of the log, never record contents or the master password.',
+  'settings.diagnosticsSaved': 'Diagnostics saved to {path}',
 
   'strength.label': 'Password strength',
 };

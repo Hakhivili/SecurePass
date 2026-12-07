@@ -32,6 +32,7 @@ export const IPC = {
   appOpenDataDir: 'app:open-data-dir',
   appCheckUpdate: 'app:check-update',
   appOpenExternal: 'app:open-external',
+  appExportDiagnostics: 'app:export-diagnostics',
   eventLocked: 'event:locked',
 } as const;
 
@@ -96,6 +97,12 @@ export interface UpdateCheckResult {
   notes: string | null;
 }
 
+/** 导出诊断包的结果：用户取消时 `path` 为 null。 */
+export interface DiagnosticsExportResult {
+  canceled: boolean;
+  path: string | null;
+}
+
 export interface SecurePassApi {
   vault: {
     exists(): Promise<boolean>;
@@ -144,6 +151,8 @@ export interface SecurePassApi {
     checkUpdate(): Promise<UpdateCheckResult>;
     /** 用系统浏览器打开链接：只接受 https://github.com 下的地址。 */
     openExternal(url: string): Promise<void>;
+    /** 导出诊断包（运行环境 + 配置 + 日志尾部），由用户选择保存位置。 */
+    exportDiagnostics(): Promise<DiagnosticsExportResult>;
   };
   events: {
     onLocked(callback: () => void): () => void;

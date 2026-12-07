@@ -115,6 +115,7 @@ export interface ApiMock {
     openDataDir: ReturnType<typeof vi.fn>;
     checkUpdate: ReturnType<typeof vi.fn>;
     openExternal: ReturnType<typeof vi.fn>;
+    exportDiagnostics: ReturnType<typeof vi.fn>;
   };
   events: { onLocked: ReturnType<typeof vi.fn> };
 }
@@ -171,6 +172,10 @@ export function createApiMock(): ApiMock {
         notes: null,
       })),
       openExternal: vi.fn(async () => undefined),
+      exportDiagnostics: vi.fn(async () => ({
+        canceled: false,
+        path: 'C:\\diagnostics.json',
+      })),
     },
     events: { onLocked: vi.fn(() => () => undefined) },
   };

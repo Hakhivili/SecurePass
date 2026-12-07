@@ -125,6 +125,11 @@ AAD 固定为 `securepass:v1:data-key` 与 `securepass:v1:payload`，防止密�
   输出 16–64 字节、盐 8–64 字节），超范围以 `UNSUPPORTED_FORMAT` 在派生之前拒绝。
 - 日志写入 `userData/logs/main.log`（超过 512 KB 轮转为 `main.log.1`），只记录事件与错误码；
   结构化字段与异常 message/stack 共用同一套脱敏（键名匹配 + 抹掉长度 ≥40 的 base64 串）。
+- 崩溃转储：`crashReporter.start({ uploadToServer: false })`，转储只写本机
+  `app.getPath('crashDumps')`；没有任何上报端点。
+- 诊断包：`src/main/services/diagnostics.service.ts` 的 `buildDiagnosticsReport` 只接受
+  「版本 + 计数 + 非敏感设置 + 日志尾部 + 转储文件名」这些字段，类型里没有记录内容与密码，
+  所以不会因为漏写过滤而带出明文；导出动作本身由 `IPC.appExportDiagnostics` 打开系统保存对话框完成。
 
 ## 渲染层数据流
 
