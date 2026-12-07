@@ -26,7 +26,9 @@ jobs:
       - run: npm run test:coverage
       - run: npm run build
       # SBOM 生成器必须能在干净环境跑通，否则发布时会少一个资产
-      - run: node tools/generate-sbom.mjs --out "$RUNNER_TEMP/sbom.cdx.json"
+      # 用表达式而不是 $RUNNER_TEMP：Windows 上默认 shell 是 PowerShell，环境变量要写 $env:RUNNER_TEMP，
+      # 写错会落到盘符根目录直接 EPERM
+      - run: node tools/generate-sbom.mjs --out "${{ runner.temp }}/sbom.cdx.json"
 
   package-smoke:
     # 打包冒烟：确认主进程与渲染层产物能被 electron-builder 打进 asar，
