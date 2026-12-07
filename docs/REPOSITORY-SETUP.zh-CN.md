@@ -60,7 +60,9 @@
 
 ## 6. Actions 与发布
 
-- `Settings → Actions → General`：Workflow permissions 选 **Read and write**（Release 工作流建 release、传资产要用）
+- `Settings → Actions → General`：Workflow permissions 选 **Read and write**（Release 工作流建 release、
+  传资产要用）。**已于 2026-12-07 设置**：此前是 Read，导致 `v0.1.2` 的 publish 步骤报
+  `403 Resource not accessible by integration`；改后可自动发布，回归记录见 `CHANGELOG.md`。
 - 发布流程见 `docs/RELEASING.zh-CN.md`；发版前先跑 `node tools/preflight.mjs --tag vX.Y.Z`
 - 签名通过后，把 SignPath 的 `organization-id`、`project-slug`、`signing-policy-slug` 与
   `SIGNPATH_API_TOKEN` 填进 `release.yml` 里预留的位置，具体步骤见 `docs/SIGNING.zh-CN.md` §8

@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- The SBOM step failed on `windows-latest` because PowerShell treats `$RUNNER_TEMP` as an empty
+  variable; the workflow now uses `${{ runner.temp }}`, which every shell expands.
+- Releases could not be published automatically: the repository capped `GITHUB_TOKEN` at read-only,
+  so `gh release create` returned `403 Resource not accessible by integration`. Workflow permissions
+  are now read-write and the release pipeline completes without manual steps.
+
+### Changed
+
+- Dependabot opens at most four npm PRs and two Actions PRs, and skips major bumps for Electron,
+  React, React DOM, jsdom, `@types/node` and TypeScript — nine stale PRs had filled the CI queue and
+  got a macOS job cancelled after fifteen minutes of waiting.
+
 ## [0.1.2] - 2026-12-07
 
 ### Added

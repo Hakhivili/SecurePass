@@ -64,7 +64,7 @@ Azure Trusted Signing、macOS 公证）见 **`docs/SIGNING.zh-CN.md`**。
 
 ## 4. 发布后核对
 
-- [ ] Release 页面包含三平台安装包、`SHA256SUMS.txt` 与 `sbom.cdx.json`；
+- [ ] Release 页面包含 Windows 安装包（macOS / Linux 待真机验证后加回矩阵）、`SHA256SUMS.txt` 与 `sbom.cdx.json`；
 - [ ] 在 Windows 上实际安装一次，确认窗口、图标、版本信息（`属性 → 详细信息`）正确；
 - [ ] 已签名时确认签名有效：
       `Get-AuthenticodeSignature .\SecurePass-0.1.0-win-x64.exe`（`Status` 应为 `Valid`）；
@@ -74,6 +74,27 @@ Azure Trusted Signing、macOS 公证）见 **`docs/SIGNING.zh-CN.md`**。
   ```powershell
   Get-FileHash .\SecurePass-0.1.0-win-x64.exe -Algorithm SHA256
   ```
+
+## 4.1 常见问题：发布工作流报 403
+
+现象：`Package` 成功，`Publish release` 在 `Create or update GitHub release` 一步失败，日志里是
+
+```
+HTTP 403: Resource not accessible by integration
+```
+
+原因是仓库把 `GITHUB_TOKEN` 降级成了只读：`Settings → Actions → General → Workflow permissions`
+选的是 _Read repository contents_，工作流里写的 `permissions: contents: write` 会被压掉。
+
+两种处理方式，任选一种：
+
+- 把上面那项改成 **Read and write**（本仓库已于 2026-12-07 改好，`v0.1.2` 之后走的是自动发布）；
+- 或者建一个只有 `contents: write` 的细粒度 PAT，存成 `RELEASE_TOKEN` secret，再把工作流里的
+  `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` 换成 `${{ secrets.RELEASE_TOKEN }}`。
+
+临时救急：从上一次失败的 run 里下载 `dist-windows-latest` artifact，里面的 exe 与
+`sbom.cdx.json` 就是可用产物，补一个 `SHA256SUMS.txt`（`sha256sum` 的格式：小写哈希、两个空格、
+文件名）后手工建 release 并上传。
 
 ## 5. 版本号约定
 
