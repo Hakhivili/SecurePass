@@ -924,3 +924,15 @@ body {
   gap: 12px;
   justify-content: center;
 }
+
+.settings-hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--sp-text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.editor-notice {
+  margin-bottom: 16px;
+}

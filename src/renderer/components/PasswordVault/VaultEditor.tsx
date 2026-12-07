@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { App, Form, Input, Modal, Select, Switch } from 'antd';
+import { Alert, App, Form, Input, Modal, Select, Switch } from 'antd';
 import type { VaultItem, VaultItemDraft } from '@shared/types';
 import { useI18n } from '../../i18n';
 
@@ -104,6 +104,14 @@ export default function VaultEditor({
         onValuesChange={() => setDirty(true)}
         preserve={false}
       >
+        {item && (
+          <Alert
+            type="info"
+            showIcon
+            className="editor-notice"
+            message={t('editor.localOnly')}
+          />
+        )}
         <Form.Item
           name="title"
           label={t('form.title')}

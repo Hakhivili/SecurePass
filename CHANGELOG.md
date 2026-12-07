@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Clipboard settings now say plainly that Windows clipboard history (Win+V) and cloud sync keep
+  their own copy, so the auto-clear timer only covers what the app itself put there. We tried marking
+  the copy as "do not record" through the Windows clipboard formats; Electron replaces the clipboard
+  on `writeBuffer`, which wiped the text, so it is a documented limitation instead of a half-working
+  switch.
+- Editing an existing record shows a note that only the local record changes; the account on the
+  website does not follow along.
+
 ## [0.1.1] - 2026-12-03
 
 ### Added

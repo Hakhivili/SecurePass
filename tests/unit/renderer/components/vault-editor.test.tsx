@@ -63,6 +63,23 @@ describe('VaultEditor 录入对话框', () => {
     expect(screen.getByLabelText(t('form.url'))).toHaveValue('https://mail.corp.cn');
     expect(screen.getByLabelText(t('form.notes'))).toHaveValue('每周更换');
     expect(screen.getByText(t('vault.editorEdit'))).toBeInTheDocument();
+    // 编辑已有记录时提醒：改的只是本地记录
+    expect(screen.getByText(t('editor.localOnly'))).toBeInTheDocument();
+  });
+
+  it('新增记录时不显示「只改本地记录」提醒', () => {
+    renderWithProviders(
+      <VaultEditor
+        open
+        item={null}
+        busy={false}
+        onCancel={noop}
+        onSubmit={async () => true}
+      />,
+    );
+
+    expect(screen.getByText(t('vault.editorCreate'))).toBeInTheDocument();
+    expect(screen.queryByText(t('editor.localOnly'))).not.toBeInTheDocument();
   });
 
   it('提交成功后清空表单（保存完毕，输入不再保留）', async () => {

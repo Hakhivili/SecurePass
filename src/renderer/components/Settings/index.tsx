@@ -238,7 +238,14 @@ export default function Settings(): JSX.Element {
                 }
               />
             </Form.Item>
-            <Form.Item label={t('settings.clipboard')}>
+            <Form.Item
+              label={t('settings.clipboard')}
+              extra={
+                <span className="settings-hint">
+                  {t('settings.clipboardHistoryHint')}
+                </span>
+              }
+            >
               <Select
                 disabled={!unlocked}
                 value={unlocked ? settings.clearClipboardSeconds : undefined}

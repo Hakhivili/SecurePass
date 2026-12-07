@@ -130,6 +130,8 @@ const zhCN = {
   'settings.autoLock': '自动锁定（无操作后）',
   'settings.minutes': '{value} 分钟',
   'settings.clipboard': '复制后清理剪贴板',
+  'settings.clipboardHistoryHint':
+    'Windows 的剪贴板历史（Win+V）和云同步由系统另存一份，应用管不到；这里控制的是应用自己多久后清空剪贴板。',
   'settings.seconds': '{value} 秒',
   'settings.theme': '主题',
   'settings.accent': '强调色',
@@ -247,6 +249,8 @@ const zhCN = {
   'editor.discardBody': '关闭后本次填写的内容会丢失，已保存的记录不受影响。',
   'editor.discardOk': '放弃修改',
   'editor.discardKeep': '继续编辑',
+  'editor.localOnly':
+    '这里改的只是本地记录。网站或服务上的账号密码不会跟着变，需要的话到那边的设置里改。',
 
   // 创建密码库前的确认
   'setup.confirmTitle': '确认创建密码库？',
@@ -397,6 +401,8 @@ const en: Record<keyof typeof zhCN, string> = {
   'settings.autoLock': 'Auto-lock after inactivity',
   'settings.minutes': '{value} min',
   'settings.clipboard': 'Clear clipboard after copying',
+  'settings.clipboardHistoryHint':
+    'Clipboard history (Win+V) and cloud sync keep their own copy; the app cannot reach that. This setting only controls when the app clears the clipboard it filled.',
   'settings.seconds': '{value} s',
   'settings.theme': 'Theme',
   'settings.accent': 'Accent color',
@@ -511,6 +517,8 @@ const en: Record<keyof typeof zhCN, string> = {
     'What you typed will be lost when the editor closes. Saved records are not affected.',
   'editor.discardOk': 'Discard',
   'editor.discardKeep': 'Keep editing',
+  'editor.localOnly':
+    'This only edits the local record. The account on the website or service does not change — update it there if needed.',
 
   'setup.confirmTitle': 'Create the vault?',
   'setup.confirmBody':

@@ -240,24 +240,24 @@ codesign --verify --deep --strict --verbose=2 "SecurePass.app"
 
 ### 8.2 逐字段答案
 
-| 表单字段                             | 填什么                                                                                 |
-| ------------------------------------ | -------------------------------------------------------------------------------------- |
-| Project Name\*                       | `SecurePass`（若担心与同名产品混淆，可写 `SecurePass (Hakhivili)`）                    |
-| Repository URL\*                     | `https://github.com/Hakhivili/SecurePass`                                              |
-| Homepage URL\*                       | `https://github.com/Hakhivili/SecurePass`                                              |
-| Download URL                         | `https://github.com/Hakhivili/SecurePass/releases`                                     |
-| Privacy Policy URL                   | `https://github.com/Hakhivili/SecurePass/blob/main/PRIVACY.md`                         |
-| Wikipedia URL (optional)             | 留空                                                                                   |
-| Tagline\*                            | 用 8.3 的单句                                                                          |
-| Category\*                           | 选语义最接近 `Security` 的项；没有就选 `Utilities` 或 `Other`                          |
-| Description\*                        | 用 8.4 的段落                                                                          |
-| Reputation\*                         | 用 8.5 的段落（如实说明是早期项目 + 列出可核验证据）                                   |
-| Maintainer Type                      | `Individual`（若下拉是 Owner/Single maintainer 语义，选最接近「个人」的一项）          |
-| Build System\*                       | `GitHub Actions`                                                                       |
-| First Name\* / Last Name\* / Email\* | 你的真实姓名与常用邮箱（仅用于审核与账号通知）                                         |
-| Company Name                         | 留空                                                                                   |
-| Primary Discovery Channel\*          | 按实际来源选（搜索或 AI 助手）；下一格「Please specify the exact source」写 8.6 的说明 |
-| Protected by reCAPTCHA               | 正常勾选                                                                               |
+| 表单字段                             | 填什么                                                                                                                                                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project Name\*                       | `SecurePass`（若担心与同名产品混淆，可写 `SecurePass (Hakhivili)`）                                                                                                                                                                     |
+| Repository URL\*                     | `https://github.com/Hakhivili/SecurePass`                                                                                                                                                                                               |
+| Homepage URL\*                       | `https://github.com/Hakhivili/SecurePass`                                                                                                                                                                                               |
+| Download URL                         | `https://github.com/Hakhivili/SecurePass/releases`                                                                                                                                                                                      |
+| Privacy Policy URL                   | `https://github.com/Hakhivili/SecurePass/blob/main/PRIVACY.md`                                                                                                                                                                          |
+| Wikipedia URL (optional)             | 留空                                                                                                                                                                                                                                    |
+| Tagline\*                            | 用 8.3 的单句                                                                                                                                                                                                                           |
+| Category\*                           | 下拉实际只有 `Accessibility / AI Tools / Audio / Developer Tools / Educational / Gaming / Graphics / Productivity / Science / Other`，**选 `Productivity`**（密码管理和笔记、清单是一类）；不想归类就选 `Other`，别选 `Developer Tools` |
+| Description\*                        | 用 8.4 的段落                                                                                                                                                                                                                           |
+| Reputation\*                         | 用 8.5 的段落（如实说明是早期项目 + 列出可核验证据）                                                                                                                                                                                    |
+| Maintainer Type                      | `Individual`（若下拉是 Owner/Single maintainer 语义，选最接近「个人」的一项）                                                                                                                                                           |
+| Build System\*                       | `GitHub Actions`（下拉只有 `GitHub Actions` 和 `GitLab CI/CD`）                                                                                                                                                                         |
+| First Name\* / Last Name\* / Email\* | 你的真实姓名与常用邮箱（仅用于审核与账号通知）                                                                                                                                                                                          |
+| Company Name                         | 留空                                                                                                                                                                                                                                    |
+| Primary Discovery Channel\*          | 按实际来源选（搜索或 AI 助手）；下一格「Please specify the exact source」写 8.6 的说明                                                                                                                                                  |
+| Protected by reCAPTCHA               | 正常勾选                                                                                                                                                                                                                                |
 
 ### 8.3 Tagline（一句话，会展示在 SignPath Foundation 站点）
 

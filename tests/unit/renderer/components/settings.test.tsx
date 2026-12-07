@@ -140,6 +140,19 @@ describe('Settings 设置页', () => {
     );
   });
 
+  it('剪贴板设置下方提示系统剪贴板历史不在应用控制范围内', async () => {
+    useAuthStore.setState({ unlocked: true });
+    api.settings.get.mockResolvedValue({
+      autoLockTimeoutMinutes: 5,
+      clearClipboardSeconds: 30,
+    });
+
+    renderWithProviders(<Settings />);
+    await waitFor(() => expect(api.settings.get).toHaveBeenCalled());
+
+    expect(screen.getByText(t('settings.clipboardHistoryHint'))).toBeInTheDocument();
+  });
+
   it('修改主密码时校验长度与一致性，成功后调用主进程', async () => {
     useAuthStore.setState({ unlocked: true });
 
